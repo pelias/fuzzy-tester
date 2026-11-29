@@ -40,7 +40,6 @@
     "precommit-hook": "^3.0.0",
     "proj4": "^2.3.12",
     "tap-dot": "^2.0.0",
-    "tap-spec": "^5.0.0",
     "tape": "^5.0.0",
     "through2": "^3.0.0"
   },
