@@ -25,18 +25,20 @@ function saveTestResult(testCase) {
   var line = `${testCase.id}, "${testCase.in.text}",`;
   line += `${testCase.expected.coordinates[0][0] }, ${testCase.expected.coordinates[0][1] },`;
 
-  if (testCase.result.response.body.features.length > 0) {
-    line += `"${testCase.result.response.body.features[0].properties.label}",`;
-    line += `${testCase.result.response.body.features[0].geometry.coordinates[0]},`;
-    line += `${testCase.result.response.body.features[0].geometry.coordinates[1]},`;
+  // error responses have no features
+  const features = testCase.result.response.body.features || [];
+  if (features.length > 0) {
+    line += `"${features[0].properties.label}",`;
+    line += `${features[0].geometry.coordinates[0]},`;
+    line += `${features[0].geometry.coordinates[1]},`;
 
     const p1 = {
       longitude: testCase.expected.coordinates[0][0],
       latitude: testCase.expected.coordinates[0][1]
     };
     const p2 = {
-      longitude: testCase.result.response.body.features[0].geometry.coordinates[0],
-      latitude: testCase.result.response.body.features[0].geometry.coordinates[1]
+      longitude: features[0].geometry.coordinates[0],
+      latitude: features[0].geometry.coordinates[1]
     };
     line += Math.floor(haversine(p1, p2)*1000); // to metres
   }
